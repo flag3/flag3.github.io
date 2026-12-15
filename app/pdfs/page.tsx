@@ -14,7 +14,7 @@ interface Document {
   lastUpdated: string;
 }
 
-const documents: Document[] = [
+const documents: Array<Document> = [
   {
     title: "基本群と被覆空間の Galois 理論",
     description:

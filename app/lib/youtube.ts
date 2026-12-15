@@ -4,7 +4,11 @@ export type Video = {
   publishedAt: string;
 };
 
-const ENTITIES: Record<string, string> = {
+interface EntityMap {
+  readonly [entity: string]: string;
+}
+
+const ENTITIES: EntityMap = {
   "&amp;": "&",
   "&lt;": "<",
   "&gt;": ">",
@@ -16,11 +20,11 @@ const VIDEO_ID = /^[\w-]{11}$/;
 
 function readTag(entry: string, name: string): string | undefined {
   const match = entry.match(new RegExp(`<${name}>([^<]*)</${name}>`));
-  return match?.[1].replace(/&(?:amp|lt|gt|quot|#39);/g, (entity) => ENTITIES[entity]);
+  return match?.[1].replaceAll(/&(?:amp|lt|gt|quot|#39);/g, (entity) => ENTITIES[entity]);
 }
 
 // ponytail: regex over YouTube's fixed Atom shape; swap in an XML parser if the feed format changes
-export function parseFeed(xml: string): Video[] {
+export function parseFeed(xml: string): Array<Video> {
   return xml
     .split("<entry>")
     .slice(1)
@@ -36,7 +40,7 @@ export function parseFeed(xml: string): Video[] {
 }
 
 // The feed only contains the latest 15 videos.
-export async function getChannelVideos(channelId: string): Promise<Video[]> {
+export async function getChannelVideos(channelId: string): Promise<Array<Video>> {
   const url = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
   const response = await fetch(url);
   if (!response.ok) {

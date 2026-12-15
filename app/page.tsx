@@ -15,11 +15,11 @@ export default function Page() {
           priority
         />
       </a>
-      <h1 className="mb-8 text-2xl font-medium">Welcome to flag3's Homepage</h1>
+      <h1 className="mb-8 text-2xl font-medium">Welcome to flag3&apos;s Homepage</h1>
       <div className="prose prose-neutral dark:prose-invert">
         <p>
-          I'm flag3, an engineer and mathematics enthusiast with a passion for exploring arbitrary
-          code execution in Generation 1 and Generation 2 Pokémon games.
+          I&apos;m flag3, an engineer and mathematics enthusiast with a passion for exploring
+          arbitrary code execution in Generation 1 and Generation 2 Pokémon games.
         </p>
         <p>
           My interests span across mathematics, particularly algebraic topology, commutative algebra

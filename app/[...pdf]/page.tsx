@@ -11,26 +11,16 @@ export function generateStaticParams() {
 }
 
 interface PdfRedirectProps {
-  params: Promise<{ pdf: string[] }>;
+  params: Promise<{ pdf: Array<string> }>;
 }
 
 export default async function PdfRedirect({ params }: PdfRedirectProps) {
   const { pdf } = await params;
-  const transformedPdf = pdf.map((segment) => segment.replace(/_/g, "-").toLowerCase());
+  const transformedPdf = pdf.map((segment) => segment.replaceAll("_", "-").toLowerCase());
   const fullPath = transformedPdf.join("/");
 
   if (fullPath.endsWith(".pdf")) {
-    let redirectPath = "";
-
-    if (transformedPdf.length === 1) {
-      redirectPath = `/pdfs/${fullPath}`;
-    } else if (transformedPdf[0] === "atiyah-macdonald" && transformedPdf.length === 2) {
-      redirectPath = `/pdfs/${fullPath}`;
-    } else {
-      redirectPath = `/pdfs/${fullPath}`;
-    }
-
-    redirect(redirectPath);
+    redirect(`/pdfs/${fullPath}`);
   }
 
   return (

@@ -12,6 +12,7 @@ import {
 
 export default function Error({ error, reset }: { error: Error; reset: () => void }) {
   useEffect(() => {
+    // oxlint-disable-next-line no-console -- surface unexpected render errors in the browser console
     console.error(error);
   }, [error]);
 

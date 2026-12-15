@@ -1,5 +1,6 @@
 "use client";
-import * as React from "react";
+import { useSyncExternalStore } from "react";
+import type { FC } from "react";
 import { useTheme } from "next-themes";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import type { ThemeProviderProps } from "next-themes";
@@ -20,13 +21,16 @@ export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
   );
 }
 
-export const ThemeSwitch: React.FC = () => {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
+// Server and hydration render false, client renders true: avoids a theme mismatch before mount.
+const subscribeNever = () => () => {};
 
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+export const ThemeSwitch: FC = () => {
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  );
 
   const toggleTheme = () => {
     const newTheme = resolvedTheme === "dark" ? "light" : "dark";

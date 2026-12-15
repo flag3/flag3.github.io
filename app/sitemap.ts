@@ -5,7 +5,7 @@ import { metaData } from "./lib/config";
 
 export const dynamic = "force-static";
 
-function pdfPaths(directory: string, prefix = "/pdfs"): string[] {
+function pdfPaths(directory: string, prefix = "/pdfs"): Array<string> {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = `${prefix}/${entry.name}`;
     return entry.isDirectory()

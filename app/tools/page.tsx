@@ -11,7 +11,7 @@ interface Tool {
   url: string;
 }
 
-const tools: Tool[] = [
+const tools: Array<Tool> = [
   {
     title: "Hex Converter for Game Boy Pokémon",
     description: "Convert between different formats for Game Boy Pokémon game manipulation",

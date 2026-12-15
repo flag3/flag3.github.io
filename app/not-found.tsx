@@ -21,7 +21,7 @@ export default function NotFound() {
         <EmptyStateContent>
           <EmptyStateTitle as="h1">404 - Page not found</EmptyStateTitle>
           <EmptyStateDescription>
-            Oops! The page you're looking for doesn't seem to exist.
+            Oops! The page you&apos;re looking for doesn&apos;t seem to exist.
           </EmptyStateDescription>
           <Button asChild variant="outline" colorPalette="gray">
             <Link href="/">Back to home</Link>
