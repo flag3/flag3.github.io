@@ -1,11 +1,11 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Navbar } from "./components/nav";
-import Footer from "./components/footer";
-import { ThemeProvider } from "./components/theme-switch";
-import GoogleAnalytics from "./components/google-analytics";
-import { metaData } from "./lib/config";
+import { Navbar } from "./_site/nav";
+import Footer from "./_site/footer";
+import { ThemeProvider } from "./_theme/theme-switch";
+import GoogleAnalytics from "./_analytics/google-analytics";
+import { metaData } from "./_site/config";
 
 const inter = Inter({ subsets: ["latin"] });
 

@@ -3,7 +3,7 @@
 import React from "react";
 import { IconButton } from "@chakra-ui/react";
 import { FaXTwitter, FaGithub, FaYoutube } from "react-icons/fa6";
-import { metaData, socialLinks } from "app/lib/config";
+import { metaData, socialLinks } from "./config";
 
 const YEAR = new Date().getFullYear();
 

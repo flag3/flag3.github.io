@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { metaData } from "./lib/config";
+import { metaData } from "./_site/config";
 
 export const dynamic = "force-static";
 

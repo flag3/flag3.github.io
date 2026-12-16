@@ -1,5 +1,5 @@
 import { Button, CardBody, CardDescription, CardRoot, CardTitle } from "@chakra-ui/react";
-import { socialLinks } from "./../lib/config";
+import { socialLinks } from "../_site/config";
 
 export const metadata = {
   title: "PDFs",

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ThemeSwitch } from "./theme-switch";
-import { metaData } from "../lib/config";
+import { ThemeSwitch } from "../_theme/theme-switch";
+import { metaData } from "./config";
 
 const navItems = {
   "/blog": { name: "Blog" },

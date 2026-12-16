@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { socialLinks } from "./lib/config";
+import { socialLinks } from "./_site/config";
 
 export default function Page() {
   return (

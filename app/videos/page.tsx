@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CardBody, CardRoot, CardTitle } from "@chakra-ui/react";
-import { socialLinks, youtubeChannelId } from "../lib/config";
-import { getChannelVideos } from "../lib/youtube";
+import { socialLinks, youtubeChannelId } from "../_site/config";
+import { getChannelVideos } from "./youtube";
 
 export const metadata = {
   title: "Videos",
