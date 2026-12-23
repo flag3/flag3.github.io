@@ -2,6 +2,7 @@
 
 import { Canvas, useLoader } from "@react-three/fiber";
 import { Component, type ReactNode, Suspense } from "react";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const MODEL_URL = "/study_diorama.glb";
@@ -22,8 +23,12 @@ class DioramaBoundary extends Component<{ children: ReactNode }, { hasError: boo
   }
 }
 
+const enableDraco = (loader: GLTFLoader) => {
+  loader.setDRACOLoader(new DRACOLoader());
+};
+
 const Model = () => {
-  const { scene } = useLoader(GLTFLoader, MODEL_URL);
+  const { scene } = useLoader(GLTFLoader, MODEL_URL, enableDraco);
 
   return <primitive object={scene} position-y={-MODEL_CENTER_Y} />;
 };
