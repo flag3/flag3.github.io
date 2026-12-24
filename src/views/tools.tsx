@@ -22,7 +22,11 @@ export const ToolsView = ({ lang }: { lang: Lang }) => {
           const { summary, title } = getContent(lang, `tools/${slug}`);
           return (
             <li key={slug}>
-              <Card title={title} to={localizePath(lang, `/tools/${slug}`)}>
+              <Card
+                image={`/tools/${slug}.png`}
+                title={title}
+                to={localizePath(lang, `/tools/${slug}`)}
+              >
                 {summary}
               </Card>
             </li>

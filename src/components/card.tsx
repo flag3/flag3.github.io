@@ -10,7 +10,14 @@ export const Card = ({ children, image, title, to }: CardProps) => {
   const content = (
     <>
       {image && (
-        <img src={image} alt="" width={320} height={180} loading="lazy" className="w-full" />
+        <img
+          src={image}
+          alt=""
+          width={320}
+          height={180}
+          loading="lazy"
+          className="aspect-video w-full object-cover object-top"
+        />
       )}
       <div className="p-4">
         <h2 className="m-0! text-base! leading-snug!">{title}</h2>
