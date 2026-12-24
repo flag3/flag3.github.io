@@ -17,6 +17,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { useRouter } from "waku/router/client";
 import { type Destination, DESTINATIONS } from "../data";
 import { type Lang, localizePath, STRINGS } from "../i18n";
+import { addLinkIcons } from "./link-icons";
 
 const MODEL_URL = "/study_diorama.glb";
 // Model units. At every angle in the follow range the island is centered on this
@@ -189,7 +190,10 @@ const Room = ({ hovered, labelRef, onHover, onOpen }: RoomProps) => {
   const { scene } = useLoader(GLTFLoader, MODEL_URL, enableDraco);
   const invalidate = useThree((state) => state.invalidate);
 
-  useLayoutEffect(() => lightForNight(scene), [scene]);
+  useLayoutEffect(() => {
+    addLinkIcons(scene);
+    lightForNight(scene);
+  }, [scene]);
 
   useLayoutEffect(() => {
     if (!hovered) {
