@@ -20,13 +20,13 @@ export const PDFS = [
     files: [
       { label: "本文", updated: "2026-06-13", url: "/pdfs/pi1.pdf" },
       {
-        label: "具体例や絵など (7.4 MB)",
-        updated: "2026-06-13",
+        label: "具体例や絵など",
+        updated: "2026-12-25",
         url: "/pdfs/pi1-pic.pdf",
       },
     ],
     slug: "pi1",
-    updated: "2026-06-13",
+    updated: "2026-12-25",
   },
   {
     files: [
