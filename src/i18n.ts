@@ -28,6 +28,7 @@ type Strings = {
   pages: Record<Destination, string>;
   pdfMistakes: string;
   photo: string;
+  pictureFrom: (pdf: string) => string;
   screenshotOf: (tool: string) => string;
   source: string;
   videosIntro: string;
@@ -75,6 +76,7 @@ export const STRINGS: Record<Lang, Strings> = {
     },
     pdfMistakes: "If you spot a typo or a mistake, or something is unclear, please tell me on",
     photo: "A black typewriter on a sunny wooden desk",
+    pictureFrom: (pdf) => `A picture from ${pdf}`,
     screenshotOf: (tool) => `${tool} in use`,
     source: "Source code",
     videosIntro: "Recommended videos from my",
@@ -120,6 +122,7 @@ export const STRINGS: Record<Lang, Strings> = {
     },
     pdfMistakes: "誤植、数学的誤り、不明点などがありましたら、こちらまでお願いします:",
     photo: "日の当たる木の机に置かれた黒いタイプライター",
+    pictureFrom: (pdf) => `${pdf} に載っている図`,
     screenshotOf: (tool) => `${tool} の画面`,
     source: "ソースコード",
     videosIntro: "おすすめの動画です。ほかの動画はこちら:",

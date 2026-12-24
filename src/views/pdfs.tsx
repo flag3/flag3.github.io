@@ -29,7 +29,11 @@ export const PdfsView = ({ lang }: { lang: Lang }) => {
           const { summary, title } = getContent(lang, `pdfs/${slug}`);
           return (
             <li key={slug}>
-              <Card title={title} to={localizePath(lang, `/pdfs/${slug}`)}>
+              <Card
+                image={`/pdfs/${slug}.png`}
+                title={title}
+                to={localizePath(lang, `/pdfs/${slug}`)}
+              >
                 <p>{summary}</p>
                 <p>
                   <LastUpdate date={updated} lang={lang} />
@@ -51,6 +55,13 @@ export const PdfView = ({ lang, pdf }: { lang: Lang; pdf: (typeof PDFS)[number] 
     <>
       <Meta description={summary} lang={lang} path={`/pdfs/${pdf.slug}`} title={title} />
       <h1>{title}</h1>
+      <img
+        src={`/pdfs/${pdf.slug}.png`}
+        alt={strings.pictureFrom(title)}
+        width={960}
+        height={540}
+        className="mb-6 h-auto w-full rounded"
+      />
       <Content />
       <ul className="my-6 grid gap-3">
         {pdf.files.map(({ label, updated, url }) => (
