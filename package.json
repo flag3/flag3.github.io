@@ -1,35 +1,46 @@
 {
+  "name": "flag3-github-io",
+  "version": "0.0.0",
   "private": true,
-  "license": "MIT",
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "fmt": "oxfmt --check",
-    "fmt:fix": "oxfmt",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix"
+    "dev": "waku dev",
+    "build": "waku build",
+    "start": "waku start",
+    "typegen": "waku router typegen",
+    "prepare": "vp config",
+    "screenshot": "vpx ./scripts/screenshot.ts"
   },
   "dependencies": {
-    "@chakra-ui/react": "^3.37.0",
-    "@emotion/react": "^11.14.0",
-    "next": "^15.3.4",
-    "next-themes": "^0.4.6",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "react-icons": "^5.5.0"
+    "@react-three/fiber": "^9.8.2",
+    "hono": "^4.13.17",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
+    "react-server-dom-webpack": "~19.3.1",
+    "three": "^0.188.0",
+    "waku": "1.0.0-rc.6"
   },
   "devDependencies": {
+    "@mdx-js/rollup": "^3.1.1",
     "@nkzw/oxlint-config": "^4.2.1",
-    "@tailwindcss/postcss": "^4.1.11",
-    "@tailwindcss/typography": "^0.5.16",
-    "@types/node": "^24.0.4",
-    "@types/react": "^19.1.8",
-    "@types/react-dom": "^19.1.6",
-    "oxfmt": "^0.73.0",
-    "oxlint": "^1.97.0",
-    "tailwindcss": "^4.1.11",
-    "tsrs": "^7.1.0-rc.3",
-    "typescript": "^5.8.3"
+    "@rolldown/plugin-babel": "^0.3.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.2.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "playwright": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.17.0",
+      "onFail": "download"
+    }
   }
 }
