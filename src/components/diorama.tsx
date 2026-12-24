@@ -287,7 +287,7 @@ export const Diorama = ({ isAside, lang }: DioramaProps) => {
 
   return (
     <div
-      className={`diorama-glow absolute inset-0 transition-[translate] duration-300 motion-reduce:transition-none ${isAside ? "lg:-translate-x-[18%]" : ""} ${destination ? "cursor-pointer" : ""}`}
+      className={`diorama-glow absolute inset-0 transition-[translate] duration-300 motion-reduce:transition-none ${isAside ? "lg:landscape:-translate-x-[18%]" : ""} ${destination ? "cursor-pointer" : ""}`}
     >
       <DioramaBoundary
         fallback={<p className="absolute inset-0 grid place-items-center">{diorama.failed}</p>}

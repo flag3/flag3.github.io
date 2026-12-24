@@ -1,6 +1,8 @@
-// Screenshots a running site into screenshots/ for a visual check.
-// Usage: pnpm screenshot [url]
+// Screenshots every page of a running site into screenshots/ for a visual check.
+// Usage: pnpm screenshot [origin]
 import { chromium } from "playwright";
+import { LANGS, localizePath } from "../src/i18n";
+import { PAGES } from "../src/routes";
 
 const VIEWPORTS = {
   phone: { height: 812, width: 375 },
@@ -10,21 +12,26 @@ const VIEWPORTS = {
 // Lets the demand-driven canvas draw after the network goes quiet.
 const RENDER_DELAY_MS = 1000;
 
-const url = process.argv[2] ?? "http://localhost:3000/";
+const origin = process.argv[2] ?? "http://localhost:3000";
+const paths = [...LANGS.flatMap((lang) => PAGES.map((page) => localizePath(lang, page))), "/404"];
 const browser = await chromium.launch();
 
 try {
-  for (const [name, viewport] of Object.entries(VIEWPORTS)) {
-    const page = await browser.newPage({ viewport });
-    page.on("pageerror", (error) => {
-      process.exitCode = 1;
-      process.stderr.write(`${name}: ${error.message}\n`);
-    });
-    await page.goto(url, { waitUntil: "networkidle" });
-    await page.waitForTimeout(RENDER_DELAY_MS);
-    await page.screenshot({ path: `screenshots/${name}.png` });
-    await page.close();
-  }
+  await Promise.all(
+    Object.entries(VIEWPORTS).map(async ([name, viewport]) => {
+      const page = await browser.newPage({ viewport });
+      page.on("pageerror", (error) => {
+        process.exitCode = 1;
+        process.stderr.write(`${name} ${page.url()}: ${error.message}\n`);
+      });
+      for (const path of paths) {
+        const file = path.slice(1).replaceAll("/", "-") || "home";
+        await page.goto(new URL(path, origin).href, { waitUntil: "networkidle" });
+        await page.waitForTimeout(RENDER_DELAY_MS);
+        await page.screenshot({ path: `screenshots/${name}/${file}.png` });
+      }
+    }),
+  );
 } finally {
   await browser.close();
 }
