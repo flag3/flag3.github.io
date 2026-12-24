@@ -1,10 +1,7 @@
+import { HomeView } from "../views/home";
+
 export default function HomePage() {
-  return (
-    <div>
-      <title>flag3</title>
-      <h1 className="text-4xl font-bold tracking-tight">flag3</h1>
-    </div>
-  );
+  return <HomeView lang="en" />;
 }
 
 export const getConfig = async () => {

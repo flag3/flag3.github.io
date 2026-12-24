@@ -1,27 +1,33 @@
 import "../styles.css";
 
 import type { ReactNode } from "react";
-import { Diorama } from "../components/diorama";
+import { Analytics } from "../components/analytics";
+import { Shell } from "../components/shell";
 
-type RootLayoutProps = { children: ReactNode };
+const BUILD_YEAR = new Date().getFullYear();
 
-export default function RootLayout({ children }: RootLayoutProps) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="font-['Nunito']">
-      <meta name="description" content="flag3's personal portfolio website" />
+    <>
       <link rel="icon" href="/favicon.ico" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@400;700&display=swap"
         precedence="font"
       />
-      <main className="m-6 flex flex-col items-center lg:m-0 lg:min-h-svh lg:flex-row lg:justify-center lg:pr-6">
-        <Diorama />
+      <Analytics />
+      <Shell
+        footer={
+          <footer className="pointer-events-none z-20 row-start-3 px-4 py-3 text-sm text-dusk sm:px-6">
+            © {BUILD_YEAR} flag3
+          </footer>
+        }
+      >
         {children}
-      </main>
-    </div>
+      </Shell>
+    </>
   );
 }
 

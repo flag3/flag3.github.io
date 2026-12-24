@@ -1,1 +1,114 @@
 @import "tailwindcss";
+
+/* Colors come from the diorama: its walls at night, its paper, its lamp. */
+@theme {
+  --color-night: #171d42;
+  --color-paper: #f3e7cf;
+  --color-dusk: #b4bbdf;
+  --color-lamp: #f6bd6b;
+  --font-dot: "DotGothic16", sans-serif;
+  --font-sans: "Zen Maru Gothic", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-night);
+    color: var(--color-paper);
+    color-scheme: dark;
+  }
+
+  /* Its fl ligature makes "flag3" hard to read. */
+  .font-dot {
+    font-variant-ligatures: none;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-lamp);
+    text-underline-offset: 0.25em;
+  }
+
+  a:hover {
+    color: var(--color-lamp);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lamp);
+    outline-offset: 4px;
+  }
+}
+
+/* Warm light spilling out from under the island. */
+@utility diorama-glow {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    /* The island's own square, a little larger. 7rem is the chrome's height. */
+    width: calc(min(100vw, 100dvh - 7rem) * 1.12);
+    aspect-ratio: 1;
+    background: radial-gradient(
+      50% 33% at 50% 66%,
+      --alpha(var(--color-lamp) / 0.32) 40%,
+      transparent
+    );
+  }
+}
+
+@utility panel-popup {
+  /* Set by Panel to the last clicked point. 4rem is the header above it. */
+  transform-origin: var(--popup-x, 50%) calc(var(--popup-y, 50dvh) - 4rem);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: popup 0.25s ease-out;
+  }
+}
+
+@keyframes popup {
+  from {
+    opacity: 0;
+    scale: 0.1;
+  }
+}
+
+@layer components {
+  .content {
+    line-height: 1.75;
+
+    :is(h1, h2) {
+      font-family: var(--font-dot);
+      font-variant-ligatures: none;
+      line-height: 1.3;
+    }
+
+    h1 {
+      font-size: var(--text-3xl);
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      margin-block: 2rem 0.75rem;
+    }
+
+    p + p {
+      margin-top: 1rem;
+    }
+  }
+
+  .button {
+    display: inline-block;
+    border-radius: 0.25rem;
+    background: var(--color-lamp);
+    padding: 0.5rem 1rem;
+    color: var(--color-night);
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--color-paper);
+      color: var(--color-night);
+    }
+  }
+}
