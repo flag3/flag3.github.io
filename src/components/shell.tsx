@@ -42,7 +42,7 @@ export const Shell = ({ children, footer }: { children: ReactNode; footer: React
         </Link>
         <nav
           aria-label={strings.nav}
-          className="order-last flex w-full justify-between gap-x-5 sm:order-none sm:ml-auto sm:w-auto"
+          className="order-last flex w-full justify-between gap-x-2 whitespace-nowrap sm:order-none sm:ml-auto sm:w-auto sm:gap-x-5"
         >
           {NAV.map((name) => {
             const target = DESTINATIONS[name];
